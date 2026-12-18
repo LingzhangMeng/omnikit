@@ -288,6 +288,8 @@ MIT © 2026 Lingzhang Meng — see [`LICENSE.md`](LICENSE.md).
 
 ## Changelog
 
+- **v0.2.1 (2026-10-14)** — tutorials 6 (topology: H0 persistence + bottleneck) and 7 (conformal
+  prediction) with figures/tables; README updated; version harmonised (`DESCRIPTION`).
 - **v0.2.0 (2026-10-14)** — added `omni_h0_diagram`/`omni_bottleneck_h0`/`omni_persistent_entropy`
   (topology) and `omni_nonconformity`/`omni_conformal_quantile`/`omni_mondrian_quantiles`/
   `omni_prediction_sets`/`omni_coverage`/`omni_avg_set_size` (conformal). 34 smoke checks.

@@ -1,8 +1,10 @@
 # omnikit — split & Mondrian conformal prediction primitives (classifier-agnostic).
 
 #' Nonconformity score 1 - p(true class)
+#'
 #' @param proba numeric matrix (samples x classes), rows sum to 1
 #' @param y integer vector of true classes (1-based)
+#' @return numeric vector of nonconformity scores, one per sample
 #' @export
 omni_nonconformity <- function(proba, y) {
   proba <- as.matrix(proba)
@@ -11,8 +13,10 @@ omni_nonconformity <- function(proba, y) {
 }
 
 #' Finite-sample conformal quantile of nonconformity scores
-#' @param scores numeric vector
-#' @param alpha target miscoverage (e.g. 0.1 for 90% coverage)
+#'
+#' @param scores numeric vector of calibration nonconformity scores
+#' @param alpha target miscoverage rate (e.g. 0.1 for 90 percent coverage)
+#' @return scalar conformal quantile
 #' @export
 omni_conformal_quantile <- function(scores, alpha) {
   s <- sort(as.numeric(scores))
@@ -22,7 +26,11 @@ omni_conformal_quantile <- function(scores, alpha) {
 }
 
 #' Per-class (Mondrian) conformal thresholds
-#' @param proba,samples; y true classes; alpha
+#'
+#' @param proba numeric matrix (samples x classes), rows sum to 1
+#' @param y integer vector of true classes (1-based)
+#' @param alpha target miscoverage rate (e.g. 0.1 for 90 percent coverage)
+#' @return numeric vector of per-class conformal thresholds
 #' @export
 omni_mondrian_quantiles <- function(proba, y, alpha) {
   proba <- as.matrix(proba); y <- as.integer(y)
@@ -35,7 +43,10 @@ omni_mondrian_quantiles <- function(proba, y, alpha) {
 }
 
 #' Prediction-set membership: include class c iff 1 - p_c <= q_c
-#' @param proba; q scalar or per-class vector
+#'
+#' @param proba numeric matrix (samples x classes), rows sum to 1
+#' @param q scalar threshold, or numeric vector of per-class thresholds
+#' @return logical matrix (samples x classes) of prediction-set membership
 #' @export
 omni_prediction_sets <- function(proba, q) {
   proba <- as.matrix(proba)
@@ -44,6 +55,10 @@ omni_prediction_sets <- function(proba, q) {
 }
 
 #' Empirical coverage: fraction of samples whose true class is in the set
+#'
+#' @param sets logical matrix (samples x classes) from \code{omni_prediction_sets}
+#' @param y integer vector of true classes (1-based)
+#' @return scalar empirical coverage
 #' @export
 omni_coverage <- function(sets, y) {
   sets <- as.matrix(sets); y <- as.integer(y)
@@ -51,5 +66,8 @@ omni_coverage <- function(sets, y) {
 }
 
 #' Mean prediction-set size
+#'
+#' @param sets logical matrix (samples x classes) from \code{omni_prediction_sets}
+#' @return scalar mean prediction-set size
 #' @export
 omni_avg_set_size <- function(sets) mean(rowSums(as.matrix(sets)))

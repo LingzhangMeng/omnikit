@@ -1,7 +1,7 @@
 Package: omnikit
 Type: Package
 Title: Multi-Omics Toolkit for Cross-Species, Spatial and Integrative Kidney Analysis
-Version: 0.2.0
+Version: 0.2.1
 Authors@R: person("Lingzhang", "Meng", email = "m.lingzhang@hotmail.com",
     role = c("aut", "cre"))
 Author: Lingzhang Meng [aut, cre]
@@ -18,4 +18,4 @@ Imports: stats, Matrix, graphics, grDevices
 Suggests: testthat, ggplot2
 URL: https://github.com/LingzhangMeng/omnikit
 BugReports: https://github.com/LingzhangMeng/omnikit/issues
-Config/roxygen2/version: 8.1.0
+Config/roxygen2/version: 8.1.1
